@@ -189,11 +189,16 @@ function lessonView(m, l) {
     body = l.content ? `<div class="card">${l.content}</div>` :
       `<div class="card"><h3>🔒 Conteúdo liberado quando chegarmos nesta aula</h3><p>O que você vai ver:</p><ul class="topicList">${l.topics.map(x => '<li>' + x + '</li>').join('')}</ul></div>`;
   } else if (tab === 'videos') {
-    if (!l.videos) body = `<div class="card"><p>A curadoria de vídeos desta aula será liberada junto com o conteúdo.</p></div>`;
-    else body = `<div class="card"><h3>🎬 Buscas prontas no YouTube</h3>
+    if (!l.videos && !l.embeds) body = `<div class="card"><p>A curadoria de vídeos desta aula será liberada junto com o conteúdo.</p></div>`;
+    else body = (l.embeds ? `<div class="card"><h3>▶️ Assista aqui</h3>
+      <p style="color:var(--muted);font-size:13.5px">Clique na imagem para tocar o vídeo dentro do portal. Se algum aparecer como "indisponível", o canal bloqueou a exibição fora do YouTube: use o link "abrir no YouTube".</p>
+      <div class="vgrid">${l.embeds.map(e => `<div class="vcard"><div class="vplayer" onclick="playVid(this,'${e.id}')"><img src="https://i.ytimg.com/vi/${e.id}/hqdefault.jpg" alt="" loading="lazy"><span class="vplay">▶</span></div>
+        <div class="vmeta"><span class="flag">${e.lang === 'PT' ? '🇧🇷 PT' : '🇺🇸 EN'}</span> <b>${e.title}</b><div class="why">${e.why}</div>
+        <a href="https://www.youtube.com/watch?v=${e.id}" target="_blank" rel="noopener" style="font-size:12.5px">abrir no YouTube ↗</a></div></div>`).join('')}</div></div>` : '') +
+      (l.videos ? `<div class="card"><h3>🔎 Buscar mais no YouTube</h3>
       <p style="color:var(--muted);font-size:13.5px">Os links abrem a busca. Prefira vídeos recentes (filtro "Data de envio → Este ano"): telas de programas e firmware mudam rápido.</p>
       <div class="vlist">${l.videos.map(x => `<a class="vrow" href="https://www.youtube.com/results?search_query=${encodeURIComponent(x.q)}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span class="flag">${x.lang === 'PT' ? '🇧🇷 PT' : '🇺🇸 EN'}</span><div><b>${x.why}</b><span class="q">🔎 ${x.q}</span></div></a>`).join('')}</div>
-      <h3>📚 Referências</h3><ul>${(l.refs || []).map(x => `<li><a href="${x.url}" target="_blank" rel="noopener">${x.label}</a></li>`).join('')}</ul></div>`;
+      <h3>📚 Referências</h3><ul>${(l.refs || []).map(x => `<li><a href="${x.url}" target="_blank" rel="noopener">${x.label}</a></li>`).join('')}</ul></div>` : '');
   } else {
     body = `<div class="card"><h3>✍️ Minhas anotações · ${l.id.toUpperCase()}</h3>
       <textarea placeholder="Dúvidas, números, decisões..." oninput="S.notes['${l.id}']=this.value;save()">${esc(S.notes[l.id] || '')}</textarea>
@@ -314,6 +319,11 @@ function calc(box) {
     <tr><td>Preço sugerido (comissão ${v.com}%, tarifa ${brl(v.fixa)}, margem ${v.mg}%)</td><td class="big">${div > 0 ? brl(preco) : 'comissão + margem ≥ 100%'}</td></tr>
     <tr><td>Peso das falhas e da mão de obra no custo</td><td>${total ? Math.round((maqF - maq + mo) / total * 100) : 0}%</td></tr></table>
     <p style="font-size:12.5px;color:var(--muted)">Preço = (custo + tarifa fixa) ÷ (1 − comissão − margem). DAS e deslocamento ficam fora, como vocês definiram, e entram no controle de caixa.</p>`;
+}
+
+/* ---------------- VÍDEOS ---------------- */
+function playVid(el, id) {
+  el.outerHTML = `<div class="vplayer"><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="Vídeo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`;
 }
 
 /* ---------------- UTILITÁRIOS ---------------- */

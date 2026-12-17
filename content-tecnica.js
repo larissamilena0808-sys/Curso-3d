@@ -132,6 +132,14 @@ const TECNICA = [
     { id:'1.1', title:'Como uma impressora 3D funciona: anatomia da Bambu Lab A1',
       topics:['Processo FDM do arquivo à peça','Hotend, extrusora, mesa, eixos e sensores','Vocabulário essencial','Anisotropia e direção de camadas (DFM)','Decisão de compra: A1 × A1 mini × fechada'],
       content:AULA_1_1,
+      embeds:[
+        {id:'kpFrl1gHCBo',lang:'PT',title:'Estrutura do hotend na impressão 3D',why:'Cada parte do hotend explicada para iniciantes'},
+        {id:'MVTJYmVINkA',lang:'PT',title:'Bambu Lab A1: primeiras impressões e review',why:'Unboxing, montagem, configuração inicial e primeira impressão'},
+        {id:'o70zkXP-oW8',lang:'PT',title:'Depois de 1500 horas: a A1 ainda vale a pena em 2026?',why:'Uso real de longo prazo: pontos fortes e fracos'},
+        {id:'HqFgQt-d0r8',lang:'PT',title:'Bambu Lab A1: 10 segredos que ninguém conta',why:'Detalhes práticos antes de comprar e usar'},
+        {id:'fApISiLGWcs',lang:'EN',title:'3D Printer Hotend Fundamentals',why:'Zona fria, heatbreak e bico com mais profundidade'},
+        {id:'pGc2QnFX4vE',lang:'EN',title:'Bambu Lab A1 Setup: How to Assemble & Start Printing',why:'Montagem passo a passo da A1 sem AMS'}
+      ],
       videos:[
         {lang:'PT',q:'como funciona impressora 3D FDM explicação',why:'Visão geral do processo e das partes'},
         {lang:'PT',q:'Bambu Lab A1 review português',why:'Ver a máquina real e os pontos fortes e fracos'},

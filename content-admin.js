@@ -111,6 +111,10 @@ const ADMIN = [
    desc:'O essencial de cada módulo técnico, traduzido para decisões de gestão.',
    lessons:[
     { id:'r1', title:'Resumo · Módulo 1: a impressora e os materiais', topics:['Como a máquina funciona','O que afeta custo, qualidade e devolução','Vocabulário mínimo'], content:RESUMO_M1,
+      embeds:[
+        {id:'MVTJYmVINkA',lang:'PT',title:'Bambu Lab A1: primeiras impressões e review',why:'Ver a máquina, a montagem e o que vem na caixa'},
+        {id:'o70zkXP-oW8',lang:'PT',title:'Depois de 1500 horas: a A1 ainda vale a pena em 2026?',why:'Custos de manutenção e problemas do dia a dia'}
+      ],
       videos:[
         {lang:'PT',q:'como funciona impressora 3D FDM explicação',why:'Visão geral em poucos minutos'},
         {lang:'PT',q:'Bambu Lab A1 review português',why:'Ver a máquina que vocês vão comprar'},
@@ -126,6 +130,11 @@ const ADMIN = [
    desc:'Custo real, preço nos marketplaces e a conta da meta de 54 vendas por mês.',
    lessons:[
     { id:'a1.1', title:'Custo real de uma peça impressa (com calculadora)', topics:['Componentes do custo','Taxa de falha','Calculadora'], content:ADMIN_A11,
+      embeds:[
+        {id:'DYLlYKSSgGc',lang:'PT',title:'Precificação 3D: cálculo real de custos, markup e lucro',why:'Planilha usada no dia a dia por quem vende'},
+        {id:'3IABXwN_eOQ',lang:'PT',title:'Como precificar impressão 3D: planilha completa',why:'Outro método para comparar com a nossa calculadora'},
+        {id:'54JpG5R-cFk',lang:'PT',title:'Como calcular os custos de produtos de impressão 3D',why:'Custos de uma empresa que vende em escala'}
+      ],
       videos:[
         {lang:'PT',q:'como calcular custo impressão 3D para vender',why:'Exemplos de cálculo de makers brasileiros'},
         {lang:'PT',q:'precificação impressão 3D marketplace',why:'Como colocam taxas no preço'},
