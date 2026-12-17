@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Portal do Curso 3D · Destrava Lab</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<!-- ========== LOGIN ========== -->
+<div id="login" class="login">
+  <div class="loginCard">
+    <div class="kicker">Portal do Curso 3D</div>
+    <h2>Entrar</h2>
+    <label>Quem é você?
+      <select id="lgUser">
+        <option value="helen">Helen</option>
+        <option value="larissa">Larissa</option>
+        <option value="guilherme">Guilherme</option>
+      </select>
+    </label>
+    <label>Senha <input type="password" id="lgPass" autocomplete="current-password"></label>
+    <label id="lgPass2Wrap" style="display:none">Repita a senha <input type="password" id="lgPass2" autocomplete="new-password"></label>
+    <div id="lgMsg" class="lgMsg"></div>
+    <button class="btn primary" id="lgBtn" style="width:100%">Entrar</button>
+    <p class="lgSwitch"><a href="#" id="lgToggle">Primeiro acesso? Criar minha senha</a></p>
+  </div>
+</div>
+
+<!-- ========== APP ========== -->
+<div id="app" style="display:none;width:100%">
+<div style="display:flex;width:100%">
+<aside id="sidebar">
+  <div class="brand">
+    <h1>🧰 Curso 3D · <span id="trackName"></span></h1>
+    <small>Olá, <b id="whoName"></b> · <a href="#" onclick="logout();return false" style="color:var(--sideMuted)">sair</a></small>
+    <div class="progress">
+      <div class="bar"><div class="fill" id="pFill"></div></div>
+      <div class="lbl"><span id="pCount">0 de 0 itens</span><b id="pPct">0%</b></div>
+    </div>
+  </div>
+  <nav id="nav"></nav>
+  <div class="sideFoot">
+    <button class="btn ghost" onclick="go('painel')">👥 Painel da equipe</button>
+    <button class="btn ghost" onclick="openModal('upd')">🔄 Atualizar</button>
+    <button class="btn ghost" onclick="openModal('pwd')">🔑 Senha</button>
+    <button class="btn ghost" onclick="toggleDark()">🌓</button>
+  </div>
+</aside>
+
+<main id="main">
+  <div class="topbar">
+    <button class="btn" id="menuBtn" onclick="document.getElementById('sidebar').classList.toggle('on')">☰</button>
+    <div class="crumb" id="crumb">Início</div>
+    <span id="sync" class="sync">☁️ sincronizado</span>
+    <button class="btn" onclick="go('home')">Início</button>
+  </div>
+  <div class="wrap" id="view"></div>
+</main>
+</div>
+</div>
+
+<!-- Modal: atualização -->
+<div class="modal" id="upd" onclick="if(event.target===this)closeModal('upd')">
+  <div class="in">
+    <h3 style="margin-top:0">🔄 Como liberar novas aulas</h3>
+    <ol>
+      <li>No chat do projeto "Vendas On-line" no Claude, peça a próxima aula. Pode copiar a mensagem abaixo.</li>
+      <li>O Claude atualiza os arquivos direto no GitHub. Em 1–2 minutos o site já mostra a aula nova (se não aparecer, recarregue com <b>Ctrl + Shift + R</b>).</li>
+      <li>O progresso de cada pessoa fica salvo na nuvem e <b>não se perde</b> com a atualização.</li>
+    </ol>
+    <pre id="updPrompt"></pre>
+    <button class="btn" onclick="copyPrompt()">📋 Copiar mensagem</button>
+    <div style="text-align:right;margin-top:12px"><button class="btn primary" onclick="closeModal('upd')">Entendi</button></div>
+  </div>
+</div>
+
+<!-- Modal: senha -->
+<div class="modal" id="pwd" onclick="if(event.target===this)closeModal('pwd')">
+  <div class="in">
+    <h3 style="margin-top:0">🔑 Trocar minha senha</h3>
+    <label class="fld">Nova senha (mínimo 6 caracteres)<input type="password" id="newPass"></label>
+    <div id="pwdMsg" class="lgMsg"></div>
+    <div style="text-align:right;display:flex;gap:8px;justify-content:flex-end"><button class="btn" onclick="closeModal('pwd')">Cancelar</button><button class="btn primary" onclick="changePass()">Salvar</button></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="content-tecnica.js"></script>
+<script src="content-admin.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

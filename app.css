@@ -1,0 +1,26 @@
+body{display:block}
+#app>div{min-height:100vh}
+.login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--side)}
+.loginCard{background:var(--panel);border-radius:16px;padding:30px 32px;width:100%;max-width:380px}
+.loginCard .kicker{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--accent)}
+.loginCard h2{margin:4px 0 18px}
+.loginCard label,.fld{display:block;font-size:13px;font-weight:600;margin-bottom:12px}
+.loginCard input,.loginCard select,.fld input{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font:inherit;background:var(--bg);color:var(--text)}
+.lgMsg{font-size:13px;color:var(--err);min-height:18px;margin-bottom:8px}
+.lgMsg.ok{color:var(--ok)}
+.lgSwitch{text-align:center;font-size:13px;margin:14px 0 0}
+.sync{font-size:12px;color:var(--muted);white-space:nowrap}
+.sync.err{color:var(--err)}
+.item.disabled input{opacity:.35;cursor:not-allowed}
+.calc{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--bg)}
+.calcGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px 14px}
+.calcGrid label{font-size:12.5px;font-weight:600;color:var(--muted)}
+.calcGrid input{display:block;width:100%;margin-top:3px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:var(--panel);color:var(--text)}
+.calcOut{margin-top:16px}
+.calcOut table{background:var(--panel)}
+.calcOut .big{font-size:22px;font-weight:800;color:var(--accent)}
+.lockBox{text-align:center;padding:40px 20px}
+.lockBox .ic{font-size:44px}
+.bar2{height:8px;background:var(--line);border-radius:99px;overflow:hidden;min-width:120px}
+.bar2 div{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.sideFoot .btn.ghost{background:transparent!important;color:var(--sideText)!important;border-color:#343843!important}
