@@ -152,8 +152,8 @@ function go(id, keepTab) {
   S.last = id; save(); renderNav();
   $('sidebar').classList.remove('on'); $('main').scrollTop = 0;
   const v = $('view'), cr = $('crumb');
-  if (id === 'home') { cr.textContent = 'Início'; v.innerHTML = homeView(); return; }
-  if (id === 'painel') { cr.textContent = 'Painel da equipe'; v.innerHTML = '<div class="card">Carregando…</div>'; painel(); return; }
+  if (id === 'home') { cr.textContent = 'Início'; v.innerHTML = homeView(); teamInto('homeTeam'); return; }
+  if (id === 'painel') { cr.textContent = 'Painel da equipe'; painel(); return; }
   if (id.endsWith('-desafio')) { const m = modById(id.replace('-desafio', '')); cr.textContent = m.title + ' › Desafio'; v.innerHTML = challengeView(m); return; }
   if (id.endsWith('-quiz')) { const m = modById(id.replace('-quiz', '')); cr.textContent = m.title + ' › Prova'; v.innerHTML = quizView(m); return; }
   const f = findLesson(id); if (!f) return go('home');
@@ -173,6 +173,7 @@ function homeView() {
   return `<div class="hero"><div class="kicker">${TRACKS[ME.track].name}</div><h2>Olá, ${esc(ME.display_name)}!</h2><p>${intro}</p></div>
   <div class="doneBar" style="margin-bottom:18px"><div style="flex:1"><b>${p.d}</b> de ${p.all} itens concluídos (${p.pct}%)</div>
   ${next ? `<button class="btn primary" onclick="go('${next.id}')">Continuar: ${next.id.toUpperCase()} →</button>` : ''}</div>
+  <div class="card"><h3>👥 Progresso da equipe</h3><div id="homeTeam">Carregando…</div></div>
   <div class="card"><h3>Módulos</h3><div class="vlist">${mods}</div></div>
   <div class="card"><h3>Como funciona</h3><ul>
   <li>Marque cada aula como concluída. Aulas "em breve" não podem ser marcadas.</li>
@@ -261,12 +262,16 @@ function grade(mid) {
 
 /* ---------------- PAINEL DA EQUIPE ---------------- */
 async function painel() {
+  $('view').innerHTML = `<div class="hero"><div class="kicker">Acompanhamento</div><h2>👥 Painel da equipe</h2><p>Avanço de cada pessoa na própria trilha.</p></div><div class="card" id="teamBox">Carregando…</div>`;
+  teamInto('teamBox');
+}
+async function teamInto(boxId) {
   const [{ data: users }, { data: rows }] = await Promise.all([
     sb.from('allowed_users').select('*').order('display_name'),
     sb.from('progress').select('email,data,updated_at')
   ]);
   const by = {}; (rows || []).forEach(r => by[r.email.toLowerCase()] = r);
-  let h = `<div class="hero"><div class="kicker">Acompanhamento</div><h2>👥 Painel da equipe</h2><p>Avanço de cada pessoa na própria trilha.</p></div><div class="card"><div class="tableWrap"><table>
+  let h = `<div class="tableWrap"><table>
     <tr><th>Pessoa</th><th>Trilha</th><th>Progresso</th><th>Provas</th><th>Última atividade</th></tr>`;
   (users || []).forEach(u => {
     const r = by[u.email.toLowerCase()], d = (r && r.data) || {}, mods = TRACKS[u.track].modules;
@@ -277,7 +282,7 @@ async function painel() {
       <td><div style="display:flex;gap:10px;align-items:center"><div class="bar2"><div style="width:${p.pct}%"></div></div><b>${p.pct}%</b></div><span style="font-size:12px;color:var(--muted)">${p.d} de ${p.all} itens</span></td>
       <td style="font-size:13px">${provas}</td><td style="font-size:13px">${quando}</td></tr>`;
   });
-  $('view').innerHTML = h + `</table></div></div>`;
+  const box = $(boxId); if (box) box.innerHTML = h + `</table></div>`;
 }
 
 /* ---------------- CALCULADORA DE CUSTO ---------------- */

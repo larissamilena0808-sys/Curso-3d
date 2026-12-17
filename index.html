@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" translate="no">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
+<meta name="google" content="notranslate">
 <title>Portal do Curso 3D · Destrava Lab</title>
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="app.css">
@@ -56,7 +57,8 @@
     <button class="btn" id="menuBtn" onclick="document.getElementById('sidebar').classList.toggle('on')">☰</button>
     <div class="crumb" id="crumb">Início</div>
     <span id="sync" class="sync">☁️ sincronizado</span>
-    <button class="btn" onclick="go('home')">Início</button>
+    <button class="btn" onclick="go('home')">🏠 Início</button>
+    <button class="btn" onclick="logout()">⎋ Sair</button>
   </div>
   <div class="wrap" id="view"></div>
 </main>
